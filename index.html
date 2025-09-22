@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventario - Buscador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔍 Registro de Inventario</h1>
+        <p class="subtitle">Busca por código y descuenta stock — cambios se guardan en Excel.</p>
+      </header>
+
+      <main>
+        <section class="search-card">
+          <form method="POST" action="{{ url_for('index') }}">
+            <input type="text" name="codigo" placeholder="Ingrese código del producto" required>
+            <button type="submit">Buscar</button>
+          </form>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-area">
+              {% for cat, msg in messages %}
+                <div class="flash {{ 'ok' if cat=='ok' else 'error' }}">{{ msg }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% if mensaje %}
+          <div class="info mensaje">{{ mensaje }}</div>
+        {% endif %}
+
+        {% if producto %}
+          <section class="card">
+            <h2>{{ producto.nombre }}</h2>
+            <p><strong>Código:</strong> {{ producto.codigo }}</p>
+            <p><strong>Máquina:</strong> {{ producto.maquina }}</p>
+            <p><strong>Stock actual:</strong> {{ producto.stock }}</p>
+
+            <form method="POST" action="{{ url_for('descontar') }}" class="descontar-form">
+              <input type="hidden" name="codigo" value="{{ producto.codigo }}">
+              <input type="number" name="cantidad" min="1" max="{{ producto.stock }}" placeholder="Cantidad a retirar" required>
+              <button type="submit">Descontar</button>
+            </form>
+          </section>
+        {% endif %}
+
+        <section class="table-card">
+          <h3>Vista rápida (primeras filas)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  {% for col in df_head.columns %}
+                    <th>{{ col }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for _, row in df_head.iterrows() %}
+                  <tr>
+                    {% for col in df_head.columns %}
+                      <td>{{ row[col] }}</td>
+                    {% endfor %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p>Technova - Sistema ligero de inventario</p>
+      </footer>
+    </div>
+  </body>
+</html>

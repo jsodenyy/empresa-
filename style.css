@@ -1,0 +1,26 @@
+/* Estilos simples y limpios */
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: #f3f6fb; margin: 0; padding: 20px; }
+.container { max-width: 980px; margin: 0 auto; }
+header { text-align: left; margin-bottom: 20px; }
+h1 { margin: 0; font-size: 28px; }
+.subtitle { color: #606f7b; margin-top: 6px; }
+
+.search-card { background: white; padding: 16px; border-radius: 12px; box-shadow: 0 6px 18px rgba(9,30,66,0.04); display:flex; gap:10px; align-items:center; }
+.search-card input { flex:1; padding:10px 12px; border-radius:8px; border:1px solid #dbe6f0; }
+.search-card button { padding:10px 16px; border-radius:8px; border:none; background:linear-gradient(90deg,#2b8cff,#0066ff); color:white; cursor:pointer; }
+
+.card { background: white; margin-top: 18px; padding: 18px; border-radius:12px; box-shadow: 0 6px 18px rgba(9,30,66,0.04); }
+.descontar-form { margin-top: 12px; display:flex; gap:8px; align-items:center; }
+.descontar-form input[type="number"] { width:120px; padding:10px; border-radius:8px; border:1px solid #dbe6f0; }
+.descontar-form button { padding:10px 12px; border-radius:8px; border:none; background:#ff6b6b; color:white; cursor:pointer; }
+
+.table-card { margin-top: 20px; }
+.table-wrap { overflow:auto; background:white; padding:12px; border-radius:12px; box-shadow: 0 6px 18px rgba(9,30,66,0.04); }
+table { width:100%; border-collapse:collapse; }
+th, td { padding:8px 10px; text-align:left; border-bottom:1px solid #f1f5f9; }
+th { background:#f7fbff; }
+.flash { padding:10px; border-radius:8px; margin-top:12px; }
+.flash.ok { background:#e6ffed; color:#064e3b; }
+.flash.error { background:#ffe6e6; color:#7f1d1d; }
+
+.footer { text-align:center; margin-top:30px; color:#9aa7b2; }
